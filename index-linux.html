@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Página del servicio web de Linux para pruebas HTTP en Ubuntu.">
+  <title>Servicio web de Linux</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --background: #101a18;
+      --line: #31443d;
+      --text: #f3f6ee;
+      --muted: #acbdb3;
+      --accent: #d0f687;
+      --mono: ui-monospace, "Cascadia Code", "Liberation Mono", monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(ellipse at 82% 39%, #20382c 0%, transparent 46%),
+        var(--background);
+      color: var(--text);
+      font-family: system-ui, sans-serif;
+    }
+
+    .container {
+      width: min(1120px, calc(100% - 3rem));
+      margin-inline: auto;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      min-height: 82px;
+      border-bottom: 1px solid var(--line);
+      font: 0.8rem var(--mono);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      font-weight: 700;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 33px;
+      height: 33px;
+      place-items: center;
+      border: 1px solid #536e4c;
+      border-radius: 7px;
+      background: #20352b;
+      color: var(--accent);
+    }
+
+    .origin {
+      color: var(--muted);
+      overflow-wrap: anywhere;
+      text-align: right;
+    }
+
+    .hero {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 0.94fr;
+      align-items: center;
+      gap: clamp(2rem, 6vw, 5.5rem);
+      min-height: min(620px, calc(100vh - 82px));
+      padding-block: clamp(4rem, 10vw, 7rem);
+    }
+
+    .hero::before {
+      position: absolute;
+      z-index: -1;
+      inset: 4% 0 2% 44%;
+      background-image:
+        linear-gradient(to right, #a3c8ae12 1px, transparent 1px),
+        linear-gradient(to bottom, #a3c8ae12 1px, transparent 1px);
+      background-size: 28px 28px;
+      mask-image: radial-gradient(ellipse, black, transparent 75%);
+      content: "";
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2.6rem, 6vw, 5.35rem);
+      font-weight: 760;
+      letter-spacing: -0.065em;
+      line-height: 1.01;
+    }
+
+    h1 span {
+      display: block;
+      color: var(--accent);
+    }
+
+    .description {
+      max-width: 34ch;
+      margin: 1.5rem 0 1.8rem;
+      color: var(--muted);
+      font-size: clamp(1rem, 1.7vw, 1.15rem);
+      line-height: 1.65;
+    }
+
+    button {
+      padding: 0.85rem 1.15rem;
+      border: 0;
+      border-radius: 7px;
+      background: var(--accent);
+      color: #172017;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    button:hover { background: #e0ffaf; }
+    button:disabled { opacity: 0.68; cursor: wait; }
+    button:focus-visible { outline: 2px solid var(--text); outline-offset: 4px; }
+
+    .terminal {
+      min-width: 0;
+      overflow: hidden;
+      border: 1px solid #466154;
+      border-radius: 14px;
+      background: #101916;
+      box-shadow: 0 24px 55px #090f0c73;
+      font: 0.85rem/1.65 var(--mono);
+    }
+
+    .terminal-title {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      margin: 0;
+      padding: 0.8rem 1.25rem;
+      border-bottom: 1px solid var(--line);
+      background: #192922;
+      color: var(--muted);
+      font: inherit;
+    }
+
+    .terminal-title::before {
+      width: 0.55rem;
+      height: 0.55rem;
+      border-radius: 50%;
+      background: var(--accent);
+      content: "";
+    }
+
+    .terminal-body {
+      min-height: 174px;
+      padding: 1.25rem;
+      overflow-wrap: anywhere;
+    }
+
+    .command { margin: 0; color: var(--accent); }
+    code { font: inherit; }
+    .output {
+      min-height: 5em;
+      margin: 0.85rem 0 0;
+      font: inherit;
+      white-space: pre-wrap;
+    }
+
+    .output[data-state="idle"] { color: var(--muted); }
+    .output[data-state="success"] { color: var(--accent); }
+    .output[data-state="error"] { color: #ffc6a8; }
+
+    @media (max-width: 760px) {
+      .container { width: calc(100% - 2.5rem); }
+      .topbar { min-height: 70px; }
+      .hero {
+        grid-template-columns: 1fr;
+        min-height: auto;
+        padding-block: 3.5rem 4rem;
+      }
+      .hero::before { inset: 35% 0 0; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar container">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">&gt;_</span>
+      <span>Laboratorio Linux</span>
+    </div>
+    <span class="origin" id="origin"></span>
+  </header>
+
+  <main class="hero container">
+    <section aria-labelledby="title">
+      <h1 id="title">Servicio web <span>de Linux</span></h1>
+      <p class="description">Página de pruebas para comprobar que el servidor web de Ubuntu responde por HTTP.</p>
+      <button id="check" type="button" hidden>Comprobar respuesta</button>
+    </section>
+
+    <section class="terminal" aria-labelledby="terminal-title">
+      <h2 class="terminal-title" id="terminal-title">Prueba HTTP</h2>
+      <div class="terminal-body">
+        <p class="command"><span aria-hidden="true">$ </span><code id="command">curl -I 'http://127.0.0.1/'</code></p>
+        <pre class="output" id="output" role="status" aria-atomic="true" data-state="idle">Ejecuta el comando desde Ubuntu para ver la respuesta HTTP.</pre>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const originLabel = document.getElementById("origin");
+    const command = document.getElementById("command");
+    const output = document.getElementById("output");
+    const checkButton = document.getElementById("check");
+    const page = new URL(window.location.href);
+    const isServed = page.protocol === "http:" || page.protocol === "https:";
+    page.hash = "";
+
+    originLabel.textContent = isServed ? page.host : "Archivo local";
+
+    if (isServed) {
+      const quotedUrl = page.href.replaceAll("'", "'\\''");
+      command.textContent = "curl -I '" + quotedUrl + "'";
+      output.textContent = "Pulsa el botón o ejecuta el comando para ver la respuesta HTTP.";
+      checkButton.hidden = false;
+    } else {
+      output.textContent = "Sirve este archivo desde Ubuntu y ábrelo por HTTP para hacer la prueba.";
+    }
+
+    checkButton.addEventListener("click", async () => {
+      checkButton.disabled = true;
+      output.dataset.state = "idle";
+      output.textContent = "Consultando el servidor…";
+
+      try {
+        const response = await fetch(page, {
+          method: "HEAD",
+          cache: "no-store",
+          signal: AbortSignal.timeout(8000)
+        });
+        const statusText = response.statusText ? " " + response.statusText : "";
+        const lines = ["HTTP " + response.status + statusText];
+        const contentType = response.headers.get("content-type");
+        if (contentType) {
+          lines.push("Content-Type: " + contentType);
+        }
+        output.dataset.state = response.ok ? "success" : "error";
+        output.textContent = lines.join("\n");
+      } catch (error) {
+        output.dataset.state = "error";
+        output.textContent = error.name === "TimeoutError"
+          ? "El servidor no respondió en 8 segundos."
+          : "No se pudo obtener una respuesta del servidor.";
+      } finally {
+        checkButton.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
